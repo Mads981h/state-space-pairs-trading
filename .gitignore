@@ -1,0 +1,21 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+# Local vendor/private research data and experimental dumps
+data/raw/
+data/downloads/
+*.pickle
+*.pkl
+# Research IDE metadata and platform files
+.idea/
+.DS_Store
+Thumbs.db
+# Original research archives should remain outside the curated demo
+Bachelorprojekt.zip
