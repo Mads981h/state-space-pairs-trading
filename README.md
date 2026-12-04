@@ -1,41 +1,85 @@
-# A Cashless Pairs Trading Strategy Based on State Space Models
-#### BSc Thesis · Mathematics–Economics · Aarhus University · June 2024
+# State-Space Pairs Trading
+### From statistical relationships to testable trading decisions
 
-**The question:** Can mean-reverting deviations between two statistically related stock prices become a systematic, testable trading signal?
+**Independent BSc thesis · Mathematics–Economics · Aarhus University · 2024**  
+**Python · Cointegration · AR/MA/ARMA · Kalman filtering · Quantitative finance**
 
-## Problem → Method → Result
+> **The problem:** Two stocks can appear to move together without providing a stable, exploitable trading relationship. How can we test for statistical cointegration, model deviations and turn them into a transparent, critically assessed strategy?
+>
+> **My original approach:** Use ADF and Engle–Granger tests, construct a **constant-OLS residual spread** from log prices, estimate AR(1), MA(1) and ARMA(1,1) spread dynamics in state-space form with Kalman filtering, then examine a simplified long/short strategy.
+>
+> **The finding:** In the original bachelor study's empirical comparison, **AR(1) with Kalman filtering** was preferable to the tested MA/ARMA alternatives for predictive and risk-adjusted performance. This is a **sample-specific academic finding, not proof of a tradable edge**.
 
-### The problem
-Prices that appear related do not necessarily imply a stationary, tradable spread. We first need to test the relationship, estimate its dynamics and critically evaluate any backtested strategy.
+## 1. What I researched
 
-### Original thesis method
-1. Select U.S. stock-price candidates and test integration properties with **ADF tests**.
-2. Investigate cointegration using the **Engle–Granger approach**.
-3. Regress log prices with **OLS** and construct the residual spread.
-4. Model spread dynamics using **AR(1), MA(1) and ARMA(1,1)** specifications in state-space form.
-5. Apply **maximum likelihood** and **Kalman filtering** to model and forecast the spread; assess estimation in simulation.
-6. Use simple spread thresholds of **±0.04** for illustrative long/short entry and exit decisions.
-7. Analyse model performance and illustrative returns against the S&P 500 for the sample.
+A statistically related pair of prices can deviate temporarily from its estimated long-run relationship. This suggests a way to study **mean reversion**, but the hypothesis needs careful testing and the empirical strategy must distinguish model fit from actual forward-looking performance.
 
-### Original reported finding
-In the studied empirical setting, **AR(1) with Kalman filtering** was preferable to the examined MA/ARMA alternatives for predictive and risk-adjusted performance.
+The original BSc project, *A Cashless Pairs Trading Strategy based on State Space Models*, combined:
 
-**This is not evidence that the strategy would be profitable in live markets.**
+1. Unit-root tests on candidate price series (**ADF**).
+2. **Engle–Granger** cointegration testing.
+3. A residual spread using **OLS on logarithmic prices**.
+4. Alternative **AR(1), MA(1) and ARMA(1,1)** specifications.
+5. **Kalman filtering** and likelihood estimation for latent spread dynamics.
+6. A simplified approximately cashless-at-entry long/short strategy using spread thresholds (**±0.04**).
+7. Analysis of model errors, returns and limitations.
 
-## Crucial limitations
+**What "cashless" meant:** offsetting long and short cash values at entry, **not** no capital requirements, risk-free returns or permanently market-neutral positions.
 
-- The threshold was a simple fixed choice; it was not a fully robust decision rule.
-- Transaction costs, financing, slippage and realistic risk controls were not comprehensively incorporated.
-- The strategy was approximately **cashless at entry**, not risk-free or permanently market-neutral.
-- Positions were not continually rebalanced to preserve initial neutrality.
-- Historical pair selection and backtesting require careful separation to avoid overstating performance.
+## 2. Reproducible Python example — new synthetic data
 
-## Competencies demonstrated
-Quantitative finance · Time-series analysis · Statistical testing · Gaussian state-space models · Likelihood optimisation · Kalman filtering · Critical backtest interpretation
+I revisited my original archive of exploratory code and created a **small independent demonstration** that is clearer and safer to run. It is not a verbatim copy and does not reproduce the original stock-return claims.
 
-## Publication status
-This repository presents the **original thesis methodology** from *A Cashless Pairs Trading Strategy based on State Space Models* (15 June 2024).
+![Entirely synthetic price pairs, online Kalman spread estimates and illustrative test equity](figures/synthetic_pairs_case.svg)
 
-**Important accuracy note:** This thesis used **OLS residual spreads** and Kalman modelling of spread dynamics — **not a Kalman filter dynamically estimating the hedge ratio**. A previously suggested simplified example using a dynamic hedge ratio does *not* reproduce this thesis and will not be uploaded as original code.
+| Stage | What the example does |
+|---|---|
+| Fictional prices | Simulates two cointegrated daily price series |
+| Training-only statistics | Fits the OLS spread and evaluates ADF/Engle–Granger on training data |
+| Model alternatives | Compares **AR(1), MA(1), ARMA(1,1)** by **training AIC**, not test-period performance |
+| State estimation | Fits a one-state Gaussian Kalman filter by prediction-error likelihood |
+| Forward-only signals | Uses the state estimate at day *t* for decisions affecting returns starting *after t* |
+| Illustrative evaluation | Keeps test observations separate, models fictional costs and visualizes synthetic equity |
 
-See the [implementation roadmap](docs/implementation-roadmap.md) for a faithful, independent demonstration plan. Original report PDF and unreviewed code are not included.
+**Run locally (no market data or internet needed):**
+
+```bash
+python -m pip install -r requirements.txt
+python src/pairs_trading_demo.py --output figures/synthetic_pairs_case.svg
+python -m unittest discover -s tests -v
+```
+
+The executable demonstration has passed **six automated tests**. The default simulation seed is `2024`.
+
+[Read the technical walkthrough](docs/technical-method.md) · [Inspect the Python code](src/pairs_trading_demo.py) · [See the tests](tests/test_pairs_trading_demo.py)
+
+## 3. Why the distinction matters
+
+The supplied original code archive contained **30 Python files**, plus exploratory figures, notebooks and draft calculations. Some original backtest experiments use full-sample statistics or alternative entry/exit conventions that would need attention before they could be described as clean out-of-sample evidence.
+
+I have therefore separated:
+
+- **Historical thesis findings:** the methods and conclusions documented in the submitted bachelor report.
+- **Original exploratory code:** reviewed and catalogued, but **not uploaded wholesale**.
+- **New standalone example:** a synthetic, tested reconstruction of key ideas, with additional chronological safeguards and hypothetical cost assumptions.
+
+[Read the original-code audit](docs/original-code-audit.md).
+
+## 4. What I learned
+
+- Statistical relationships need **testing and verification**, not just visual similarity.
+- The timing of estimates, signals and trades determines whether a backtest is credible.
+- A **Kalman filter** gives an explicit mechanism for handling noisy observations and hidden states, but does not by itself guarantee better performance.
+- Implementing alternative models is only part of the challenge: **risk assumptions, data quality and realistic evaluation** are equally important.
+
+These skills carry over to business analytics, forecasting, risk analysis and data-driven decision support – not only to quantitative trading.
+
+## Scope and integrity
+
+- Bachelor project completed **independently**, not a group assignment.
+- The plotted prices, return example and parameters in this repository are **fictional**.
+- Original Yahoo Finance downloads, historical market data and original research figures are **not redistributed**.
+- The simulation's estimated results, AIC values, trades and returns **must never be presented as thesis results or investment-performance evidence**.
+- No orders or trades can be placed by this repository.
+
+**Publication status:** private pending final portfolio review and coordinated launch.
