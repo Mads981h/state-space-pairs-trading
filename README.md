@@ -34,7 +34,11 @@ I revisited my original archive of exploratory code and created a **small indepe
 
 ![Overview of the pairs-trading analysis workflow](figures/workflow.svg)
 
-The Python script generates a separate **synthetic data figure** (`figures/synthetic_pairs_case.svg`) when executed locally; that generated plot is not yet committed as an original thesis figure.
+### Actual demonstration output
+
+![Three Python-generated panels showing synthetic pairs, online Kalman spread estimates and illustrative test equity](figures/synthetic_pairs_case.svg)
+
+*The three panels come directly from the repository's synthetic Python code: fictional price series, a training-OLS spread with online Kalman estimates, and an illustrative held-out equity curve. The dotted vertical line marks the train/test split. **This is not the original thesis backtest or a claim of real trading profitability.***
 
 | Stage | What the example does |
 |---|---|
