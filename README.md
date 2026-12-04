@@ -1,6 +1,8 @@
 # State-Space Pairs Trading
 ### From statistical relationships to testable trading decisions
 
+![Automated Python tests](https://github.com/Mads981h/state-space-pairs-trading/actions/workflows/python-tests.yml/badge.svg)
+
 **Independent BSc thesis · Mathematics–Economics · Aarhus University · 2024**  
 **Python · Cointegration · AR/MA/ARMA · Kalman filtering · Quantitative finance**
 
