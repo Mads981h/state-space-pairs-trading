@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="t d">
+<title id="t">Pairs trading case: problem to evaluation workflow</title>
+<desc id="d">Synthetic prices, training-only cointegration and OLS, AR MA ARMA comparison, Kalman filter, and held-out test strategy.</desc>
+<rect width="1000" height="270" fill="#ffffff"/>
+<text x="32" y="46" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#18334c">From a price relationship to a testable signal</text>
+<text x="32" y="72" font-family="Arial,sans-serif" font-size="14" fill="#5c7484">Original academic method, independently illustrated with synthetic data</text>
+<rect x="30" y="108" width="173" height="105" rx="12" fill="#eaf1f8" stroke="#bfd0e4"/>
+<text x="116" y="147" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#173f5d">Synthetic prices</text>
+<text x="116" y="171" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#173f5d">Two related series</text>
+<rect x="222" y="108" width="173" height="105" rx="12" fill="#e6f4f1" stroke="#b8dcd4"/>
+<text x="308" y="141" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#23594e">Training data</text>
+<text x="308" y="164" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#23594e">ADF · cointegration</text>
+<text x="308" y="183" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#23594e">OLS log-price spread</text>
+<rect x="414" y="108" width="173" height="105" rx="12" fill="#edf1f8" stroke="#d0d5e8"/>
+<text x="500" y="140" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#39466e">Model fitting</text>
+<text x="500" y="162" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#39466e">AR · MA · ARMA</text>
+<text x="500" y="181" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#39466e">Kalman filtering</text>
+<rect x="606" y="108" width="173" height="105" rx="12" fill="#f3f1e9" stroke="#ded3b6"/>
+<text x="693" y="141" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#685528">Causal signal</text>
+<text x="693" y="164" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#685528">Decision after day t</text>
+<text x="693" y="183" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#685528">No future leakage</text>
+<rect x="798" y="108" width="173" height="105" rx="12" fill="#e8f3ec" stroke="#c6dccb"/>
+<text x="885" y="141" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#28543a">Held-out test</text>
+<text x="885" y="164" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#28543a">Hypothetical costs</text>
+<text x="885" y="183" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#28543a">Critical evaluation</text>
+<g stroke="#7d98a8" stroke-width="2.5" fill="none" stroke-linecap="round">
+<path d="M203 161h16m-6 -6l6 6 -6 6"/><path d="M395 161h16m-6 -6l6 6 -6 6"/>
+<path d="M587 161h16m-6 -6l6 6 -6 6"/><path d="M779 161h16m-6 -6l6 6 -6 6"/>
+</g>
+<text x="30" y="251" font-family="Arial,sans-serif" font-size="12" fill="#68818c">Illustration, not an actual market-data plot. The Python script generates its own synthetic chart when run.</text>
+</svg>
