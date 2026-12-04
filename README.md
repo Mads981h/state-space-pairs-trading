@@ -30,7 +30,9 @@ The original BSc project, *A Cashless Pairs Trading Strategy based on State Spac
 
 I revisited my original archive of exploratory code and created a **small independent demonstration** that is clearer and safer to run. It is not a verbatim copy and does not reproduce the original stock-return claims.
 
-![Entirely synthetic price pairs, online Kalman spread estimates and illustrative test equity](figures/synthetic_pairs_case.svg)
+![Overview of the pairs-trading analysis workflow](figures/workflow.svg)
+
+The Python script generates a separate **synthetic data figure** (`figures/synthetic_pairs_case.svg`) when executed locally; that generated plot is not yet committed as an original thesis figure.
 
 | Stage | What the example does |
 |---|---|
