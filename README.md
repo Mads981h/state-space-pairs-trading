@@ -90,7 +90,7 @@ These skills carry over to business analytics, forecasting, risk analysis and da
 - The simulation's estimated results, AIC values, trades and returns **must never be presented as thesis results or investment-performance evidence**.
 - No orders or trades can be placed by this repository.
 
-**Publication status:** private pending final portfolio review and coordinated launch.
+**Publication status:** public. The code is a synthetic educational demonstration and does not reproduce original thesis market performance.
 
 ## The wider portfolio
 
@@ -100,4 +100,4 @@ This is one of four complementary case studies spanning **business analysis, dat
 
 [Business process automation](https://github.com/Mads981h/business-process-automation) · [Mixed-frequency volatility forecasting](https://github.com/Mads981h/mixed-frequency-volatility-modeling) · [High-frequency price modelling](https://github.com/Mads981h/applied_time_series_econometrics_project)
 
-All four projects are currently private while being reviewed for a coordinated launch.
+All four portfolio cases are publicly available; see the linked projects above.
