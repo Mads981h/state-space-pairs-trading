@@ -85,3 +85,13 @@ These skills carry over to business analytics, forecasting, risk analysis and da
 - No orders or trades can be placed by this repository.
 
 **Publication status:** private pending final portfolio review and coordinated launch.
+
+## The wider portfolio
+
+**Financial data and analytical judgement:** move from a statistical hypothesis to a reproducible test, while being explicit about its assumptions.
+
+This is one of four complementary case studies spanning **business analysis, data analytics, process automation and quantitative modelling**.
+
+[Business process automation](https://github.com/Mads981h/business-process-automation) · [Mixed-frequency volatility forecasting](https://github.com/Mads981h/mixed-frequency-volatility-modeling) · [High-frequency price modelling](https://github.com/Mads981h/applied_time_series_econometrics_project)
+
+All four projects are currently private while being reviewed for a coordinated launch.
